@@ -1,0 +1,493 @@
+@import url('https://fonts.googleapis.com/css2?family=Average+Sans&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "Funnel Sans", sans-serif;
+    transition: all 0.3s ease;
+}
+
+/* Login Page */
+.login-container .row{
+    display: flex;
+    justify-content: space-between;
+}
+
+.login-container .row .form-login{
+    display: flex;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.login-container .row .form-login form{
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 23px;
+    z-index: 10;
+}
+
+.login-container .row .form-login h3{
+    text-align: center;
+    font-weight: 600;
+}
+
+.login-container .row .form-login .form-control{
+    padding: 17px;
+    width: 55%;
+    margin: auto;
+    background-color: #f3f3f3;
+    border: none;
+    border-radius: 40px;
+    outline: none;
+}
+
+.login-container .row .form-login .form-control::placeholder{
+    color: #8c8c8c;
+    font-weight: 400;
+}
+
+.login-container .row .form-login .form-control:focus,
+.login-container .row .form-login .form-control:active{
+    outline: none;
+    box-shadow: none;
+}
+
+.login-container .row .form-login .forget-check{
+    display: flex;
+    width: 55%;
+    margin: auto;
+    justify-content: space-between;
+}
+
+.login-container .row .form-login .forget-check .check{
+    padding-left: 4px;
+}
+
+.login-container .row .form-login .forget-check a{
+    color: #8c8c8c;
+    font-weight: 400;
+}
+
+.login-container .row .form-login .submit-login{
+    width: 55%;
+    margin: auto;
+    padding: 17px;
+    background-color: #CD0104;
+    border: none;
+    border-radius: 40px;
+    color: white;
+    font-weight: 600;
+}
+
+.login-container .row .form-login .submit-login:hover{
+    background-color: #FF8C35;
+}
+
+.login-container .form-login .social-account{
+    text-align: center;
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+    width: 55%;
+    align-items: center;
+    gap: 15px;
+    flex-direction: column;
+}
+
+.login-container .form-login .social-account p{
+    margin: 0;
+    padding: 0 10px;
+    font-size: 14px;
+    color: #666;
+    white-space: nowrap;
+}
+
+.login-container .form-login .social-btn{
+    text-decoration: none;
+    width: 100%;
+}
+
+.login-container .form-login .social-btn .social:hover {
+    background-color: #dddddd;
+}
+
+.login-container .form-login .social-btn .social:hover p {
+    color: black;
+}
+
+
+.login-container .form-login .social-btn .social{
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    background-color: transparent;
+    border: 3px solid #f7f7f7;
+    align-items: center;
+    border-radius: 50px;
+    width: 100%;
+    padding: 10px;
+    justify-content: center;
+}
+
+.login-container .form-login .register{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-container .form-login .register a{
+    color: #FF8C35;
+    text-decoration: none;
+}
+
+.login-image {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100vh;
+    z-index: 1000;
+    transition: transform 1s ease-in-out;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-top-left-radius: 50px;
+    border-bottom-left-radius: 50px;
+}
+
+.bg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: right;
+    background-repeat: no-repeat;
+    transition: opacity 1s ease-in-out;
+    z-index: 0;
+}
+
+.bg-1 {
+    z-index: 1;
+    opacity: 1;
+    background-image: url('/assets/images/gallery/Login-View1.jpg');
+}
+
+.bg-2 {
+    z-index: 2;
+    opacity: 0;
+}
+
+.login-image .login-logo{
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    width: 200px;
+    height: auto;
+    z-index: 10;
+}
+
+@media screen and (max-width: 1088px) {
+    .login-container {
+        position: relative;
+        width: 102%;
+        height: 100vh;
+        transition: all 1s ease-in-out;
+        overflow: hidden;
+    }
+
+    .login-container .row {
+        position: relative;
+        width: 100%;
+        perspective: 1000px;
+        height: 100%;
+    }
+
+    .login-container .login-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 10;
+        background-size: cover;
+        background-position: center;
+        border-radius: 0;
+    }
+
+    @keyframes rotateLogin {
+        0% {
+            opacity: 1;
+            transform: translate(-50%, -50%) rotateY(0deg);
+        }
+        50%{
+            opacity: .5;
+            transform: translate(-50%, -50%) rotateY(90deg);
+        }
+        100% {
+            opacity: 0;
+            transform: translate(-50%, -50%) rotateY(180deg);
+        }
+    }
+
+    @keyframes rotateRegister {
+        0% {
+            opacity: 0;
+            transform: translate(-50%, -50%) rotateY(-180deg);
+        }
+        50% {
+            opacity: .5;
+            transform: translate(-50%, -50%) rotateY(-90deg);
+        }
+        100% {
+            opacity: 1;
+            transform: translate(-50%, -50%) rotateY(0deg);
+        }
+    }
+
+    .login-container .row .form-register {
+        position: absolute;
+        z-index: 1;
+        width: 50%;
+        height: 95%;
+        left: 25%;
+        top: 48%;
+        backface-visibility: hidden;
+        transform-style: preserve-3d;
+        transform: translate(-50%, -50%);
+        background-color: rgb(255, 255, 255);
+        padding: 90px 30px;
+        border-radius: 30px;
+    }
+
+    .login-container .row .form-login {
+        position: absolute;
+        z-index: 100;
+        width: 50%;
+        height: 70%;
+        left: 50%;
+        top: 50%;
+        backface-visibility: hidden;
+        transform-style: preserve-3d;
+        transform: translate(-50%, -50%);
+        background-color: rgb(255, 255, 255);
+        padding: 90px 30px;
+        border-radius: 30px;
+    }
+
+    .login-container .form-login .register p{
+        width: 60%;
+    }
+
+    .login-container .form-login .register a{
+        width: 54%;
+    }
+}
+
+@media screen and (max-width: 776px){
+    .login-container .row .form-login{
+        width: 80%;
+    }
+
+    .login-container .row .form-register{
+        width: 70%;
+        left: 37%;
+    }
+}
+
+@media screen and (max-width: 568px){
+    .login-container .row .form-login{
+        width: 80%;
+    }
+
+    .login-container .row .form-register{
+        width: 100%;
+        left: 50%;
+    }
+}
+
+@media screen and (max-width: 674px){
+    .login-container .row .form-login .forget-check .check{
+        display: none;
+    }
+}
+
+/* Form Register */
+.login-container .row .form-register{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: auto;
+    z-index: 2;
+    flex-direction: column;
+}
+
+.login-container .row .form-register form{
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 23px;
+    z-index: 10;
+}
+
+.login-container .row .form-register h3{
+    text-align: center;
+    font-weight: 600;
+}
+
+.login-container .row .form-register .form-control{
+    padding: 17px 17px 17px 20px;
+    width: 55%;
+    margin: auto;
+    background-color: #f3f3f3;
+    border: none;
+    border-radius: 40px;
+    outline: none;
+}
+
+.login-container .row .form-register .form-control::placeholder{
+    color: #8c8c8c;
+    font-weight: 400;
+}
+
+.login-container .row .form-register .form-control:focus,
+.login-container .row .form-register .form-control:active{
+    outline: none;
+    box-shadow: none;
+}
+
+.login-container .row .form-register .forget-check{
+    display: flex;
+    width: 55%;
+    margin: auto;
+    justify-content: space-between;
+}
+
+.login-container .row .form-register .forget-check .check{
+    padding-left: 4px;
+}
+
+.login-container .row .form-register .forget-check a{
+    color: #8c8c8c;
+    font-weight: 400;
+}
+
+.login-container .row .form-register .submit-login{
+    width: 55%;
+    margin: auto;
+    padding: 17px;
+    background-color: #CD0104;
+    border: none;
+    border-radius: 40px;
+    margin-bottom: 10px;
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+}
+
+.login-container .row .form-register .submit-login button{
+    background-color: #CD0104;
+    border: none;
+    font-weight: 600;
+    color: white;
+}
+
+.login-container .row .form-register .submit-login:hover,
+.login-container .row .form-register .submit-login button:hover {
+    background-color: #FF8C35;
+}
+
+
+.login-container .row .form-register .register{
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+    gap: 20px;
+}
+
+.login-container .row .form-register .register p{
+    text-align: center;
+    margin-bottom: 0;
+    font-weight: 400;
+}
+
+.login-container .row .form-register .register a{
+    justify-content: center;
+    align-items: center;
+    color: #FF8C35;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+#mitraCheck{
+    border: 2px solid #CD0104;
+}
+
+#mitraCheck:checked{
+    background-color: #FF8C35;
+    box-shadow: none;
+}
+
+#mitraCheck:not(:checked){
+    box-shadow: none;
+}
+
+.login-container .form-register .pass-eye{
+    position: relative;
+}
+
+.login-container .form-login .pass-eye{
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 25%;
+    transform: translateY(-40%);
+    cursor: pointer;
+    z-index: 11;
+    font-size: 1.2rem;
+    color: #888;
+}
+
+/* Style untuk Loading Screen */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(188, 18, 18, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading-content p{
+    text-align: center;
+    color: white;
+}
+
+.spinner {
+    border: 6px solid rgba(255, 255, 255, 0.3);
+    border-top: 6px solid #fff;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
