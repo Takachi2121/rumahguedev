@@ -9,6 +9,11 @@ use Illuminate\Support\Facades\Session;
 class RecommendController
 {
     public function getRecommend(Request $request){
+        $request->validate([
+            'luas' => 'required|numeric|min:36|max:2000',
+            'lantai' => 'required|integer|in:1,2',
+        ]);
+
         $input = $request->all();
 
         $result = $this->get_recomend($input);
@@ -19,12 +24,6 @@ class RecommendController
         $luas = (int) $data['luas'];
         $lantai1 = false;
         $lantai2 = false;
-
-        if ($data['lantai'] === 1) {
-            $lantai1 = true;
-        } else {
-            $lantai2 = true;
-        }
 
         $recomend = RABRecommend::recommend($luas);
 
@@ -71,7 +70,7 @@ class RecommendController
                     'luas' => $recomend[0]->dapur + $luas_tambahan,
                     'jml' => 1,
                     'nama' => 'Dapur',
-                    'img' => asset('assets/images/ruang_img/dapur.png')
+                    'img' => asset('assets/images/ruang_img/dapur.webp')
                 ],
                 [
                     'luas' => $recomend[0]->k_mandi,

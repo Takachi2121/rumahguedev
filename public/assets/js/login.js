@@ -4,13 +4,13 @@ document.addEventListener("DOMContentLoaded", function() {
 
     let current = 1;
     let nextImage = 2;
-    const totalImages = 3;
+    const totalImages = 3; // Login-View.jpg, Login-View2.jpg, Login-View3.jpg
 
     setInterval(() => {
         const active = current === 1 ? bg1 : bg2;
         const next = current === 1 ? bg2 : bg1;
 
-        next.style.backgroundImage = `url('/assets/images/gallery/Login-View${nextImage}.jpg')`;
+        next.style.backgroundImage = `url('/assets/images/gallery/Login-View${nextImage === 1 ? '' : nextImage}.jpg')`;
 
         next.style.opacity = 1;
         active.style.opacity = 0;
@@ -52,13 +52,22 @@ document.addEventListener("DOMContentLoaded", function() {
                     saldo: 0
                 }
 
+                if (formData.password !== formData.confirm_password) {
+                    return Swal.fire({
+                        icon: 'error',
+                        text: 'Pastikan password dan konfirmasi password sama',
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                }
+
                 axios.post('/login/otp/request', formData, {
                     withCredentials: true,
                 }).then(res => {
                     if(!res.data.success){
-                        Swalfire({
+                        Swal.fire({
                             title: 'Kesalahan!',
-                            text: data.message,
+                            text: res.data.message,
                             icon: 'error'
                         })
                     }
@@ -66,6 +75,8 @@ document.addEventListener("DOMContentLoaded", function() {
                     if(res.data.redirect){
                         window.location.href = res.data.redirect;
                     }
+                }).catch(error => {
+                    Swal.fire('Mohon Maaf', error.response?.data?.message || 'Terjadi kesalahan', 'error');
                 });
             };
         } else {
@@ -181,8 +192,6 @@ function PopupOTP(){
         saldo: 0
     }
 
-    console.log(formData);
-
     if (formData.password !== formData.confirm_password) {
         return Swal.fire({
             icon: 'error',
@@ -209,6 +218,7 @@ function PopupOTP(){
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
+            'Accept': 'application/json',
             'X-CSRF-TOKEN': document.querySelector("meta[name='csrf-token']").content
         },
         body: JSON.stringify(payload)
@@ -288,7 +298,7 @@ function PopupOTP(){
 
                                     formLogin.style.animation = 'rotateRegister 1s ease-in';
                                     formRegister.style.animation = 'rotateLogin 1s ease-in';
-                                    formLogin.style.zIndex = '100';
+                                    formLogin.style.zIndex = '1001';
                                     formRegister.style.zIndex = '1';
                                 }
                             });

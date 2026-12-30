@@ -9,6 +9,13 @@ use Illuminate\Support\Facades\Session;
 class RABController
 {
     public function getRAB(Request $request){
+        $request->validate([
+            'luas' => 'required|numeric|min:36|max:2000',
+            'luasTotal' => 'required|numeric|min:36|max:4000',
+            'konsep' => 'required|integer|between:0,9',
+            'lantai' => 'required|integer|in:1,2',
+        ]);
+
         $input_data = $request->all();
         $data = json_encode($this->get_rab($input_data));
         Session::put('rab', $data);
@@ -779,7 +786,7 @@ class RABController
                 $kusen
             ];
 
-            $daun_pintu = RABMaterial::Material(['kategori' => 'pintu_jendela', 'item' => 'kusen']);
+            $daun_pintu = RABMaterial::Material(['kategori' => 'pintu_jendela', 'item' => 'daun_pintu']);
             $res['lantai1']['PEKERJAAN PINTU JENDELA'][] = [
                 'daun_pintu',
                 ceil($daun_pintu->rasio * $luas),
@@ -790,7 +797,7 @@ class RABController
                 $daun_pintu
             ];
 
-            $daun_pintu_wc = RABMaterial::Material(['kategori' => 'pintu_jendela', 'item' => 'daun_pintu']);
+            $daun_pintu_wc = RABMaterial::Material(['kategori' => 'pintu_jendela', 'item' => 'daun_pintu_wc']);
             $res['lantai1']['PEKERJAAN PINTU JENDELA'][] = [
                 'daun_pintu_wc',
                 $recomend['ruang_1'][6]['jml'], //ceil($daun_pintu_wc->rasio * $luas),

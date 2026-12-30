@@ -20,6 +20,12 @@ html, body {
     background-position: center;
 }
 
+/* Kartu di tengah layar, dan bisa di-scroll kalau lebih tinggi dari layar */
+body {
+    display: grid;
+    align-items: center;
+}
+
 .container {
     display: grid;
     gap: 20px;
@@ -29,13 +35,11 @@ html, body {
     border-radius: 3%;
     filter: drop-shadow(0px 0px 30px rgba(0, 0, 0, 0.30));
     background-color: white;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    position: relative;
+    margin: 20px auto;
     z-index: 100;
     overflow: visible;
-    min-height: 80%;
+    min-height: 80vh;
     place-items: center; /* center semua isi secara horizontal & vertical */
 }
 
@@ -352,20 +356,24 @@ html, body {
 
 @media (max-width: 768px) {
     .container {
-        width: 95%;
-        padding: 15px;
+        width: calc(100% - 24px);
+        max-width: 520px;
+        min-height: 0;
+        margin: 12px auto;
+        padding: 24px 20px;
+        border-radius: 16px;
     }
 
-    .image-show {
-        width: 250px;
-        height: 250px;
-        margin-top: 10%;
-    }
-}
-
-@media (max-width: 576px) {
     .stepper {
-        gap: 15px;
+        width: 100%;
+        gap: 0;
+    }
+
+    .step {
+        flex: 1;
+        width: auto;
+        font-size: 14px;
+        text-align: center;
     }
 
     .circle {
@@ -374,7 +382,48 @@ html, body {
         font-size: 14px;
     }
 
-    .form-wrapper {
+    /* Garis dari tepi lingkaran ke lingkaran berikutnya */
+    .step:not(:last-child)::after {
+        top: 19px;
+        left: calc(50% + 20px);
+        width: calc(100% - 40px);
+    }
+
+    /* Semua isian selebar kartu */
+    .container form,
+    .form-wrapper > * {
         width: 100%;
+        min-width: 0;
+    }
+
+    #formLokasi {
+        min-width: 0 !important;
+        margin-right: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .ck-editor__editable_inline {
+        width: 100% !important;
+    }
+
+    .container .form-control {
+        font-size: 16px; /* di bawah 16px iPhone otomatis zoom saat diketik */
+    }
+
+    .image-show {
+        width: min(250px, 70vw);
+        height: min(250px, 70vw);
+        margin: 0 auto 20px;
+    }
+
+    .button-action {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .button-action > * {
+        flex: 1;
+        min-height: 44px;
+        padding: 10px 12px;
     }
 }

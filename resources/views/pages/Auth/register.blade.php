@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -19,7 +19,7 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
 
-    <link rel="icon" href="assets/images/icons/map-marker-2.svg" type="image/x-icon">
+    <link rel="icon" href="{{ asset('assets/images/icons/map-marker-2.svg') }}" type="image/svg+xml">
 </head>
 <body>
 

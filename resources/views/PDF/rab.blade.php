@@ -104,7 +104,7 @@
                     <td style="width: 5%; text-align: center">{{ $no++ }}</td>
                     <td style="width: 45%; word-wrap: break-word">{{ $item['pekerjaan'] }}</td>
                     <td style="text-align:center">
-                        {!! $item['volume'] !!}
+                        {!! strip_tags($item['volume'] ?? '', '<sup>') !!}
                         <script>
                             document.querySelectorAll('input[type="number"]').forEach(input => input.replaceWith(document.createTextNode(input.value)));
                         </script>

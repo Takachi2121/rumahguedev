@@ -1064,3 +1064,184 @@
     }
 
   }
+
+  /* ---------- Perbaikan responsive halaman utama ---------- */
+
+  /* Form simulasi dulu selalu 1160px, sekarang mengikuti lebar layar */
+  @media only screen and (max-width: 1321px){
+    .banner__tab__section #simulasi-form{
+      width: 100%;
+      max-width: 970px;
+    }
+    .banner__tab__section .category-swiper{
+      padding: 0;
+    }
+    .banner__tab__section .category-swiper .category__btn,
+    .banner__tab__section .category-swiper .category__active{
+      width: calc(100% - 10px);
+      max-width: 230px;
+    }
+    /* Tombol simulasi selalu pas dengan kotaknya */
+    .banner__tab__section .container-form .simulasi{
+      height: 100%;
+      padding: 10px;
+    }
+  }
+
+  @media only screen and (min-width: 1025px) and (max-width: 1145px){
+    .banner__one .banner__one__content{
+      margin: 0px 19px;
+      transform: none;
+    }
+  }
+
+  @media only screen and (max-width: 1015px){
+    .banner__tab__section #simulasi-form{
+      max-width: 700px;
+    }
+  }
+
+  /* Satu tombol gaya rumah per layar, jadi panahnya ditampilkan */
+  @media only screen and (max-width: 719px){
+    .banner__tab__section #simulasi-form{
+      max-width: 490px;
+    }
+    .banner__tab__section .category-swiper .swiper-button-prev,
+    .banner__tab__section .category-swiper .swiper-button-next{
+      display: block;
+    }
+    /* Sisakan tempat untuk panah di kiri dan kanan */
+    .banner__tab__section .category-swiper .category__btn,
+    .banner__tab__section .category-swiper .category__active{
+      width: calc(100% - 100px);
+    }
+  }
+
+  @media only screen and (max-width: 495px){
+    .banner__tab__section .category-swiper{
+      width: 100%;
+    }
+    /* Kolom boleh mengecil supaya muat di HP kecil */
+    .banner__tab__section .container-form{
+      width: 100%;
+      max-width: 330px;
+      padding: 10px 0;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .banner__tab__section .container-form .hook-01,
+    .banner__tab__section .container-form .hook-02,
+    .banner__tab__section .container-form .hook__active{
+      width: 100% !important;
+    }
+    .banner__tab__section .container-form .hook-01 img,
+    .banner__tab__section .container-form .hook-02 img{
+      max-width: 80%;
+    }
+    .banner__tab__section .container-form .hook-01,
+    .banner__tab__section .container-form .hook-02{
+      padding: 6px;
+    }
+    .banner__tab__section .container-form .hook-01 p,
+    .banner__tab__section .container-form .hook-02 p{
+      font-size: 11px;
+    }
+    .banner__tab__section .container-form .luas-tanah{
+      padding: 10px;
+    }
+    .banner__tab__section .container-form .luas-tanah .input-group label{
+      width: 100%;
+      font-size: 16px;
+      text-align: center;
+    }
+  }
+
+  /* Info kamar, luas, dan parkir di kartu properti tidak bertabrakan */
+  .propertiest__section .more__details{
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .propertiest__section .more__details li{
+    white-space: nowrap;
+  }
+  @media only screen and (max-width: 1400px){
+    .propertiest__section .lower-content .more__details{
+      padding: 10px;
+      gap: 6px;
+    }
+    .propertiest__section .lower-content .more__details li span{
+      margin-right: 5px;
+    }
+  }
+
+  /* Pop up rekomendasi dan RAB */
+  .banner__tab__section #send-rab-form{
+    width: auto;
+  }
+
+  @media only screen and (max-width: 767px){
+    #popup-content{
+      width: 94vw;
+      padding: 10px 0;
+    }
+    .popup-header{
+      padding: 5px 12px;
+    }
+    .table-wrapper{
+      margin: 0;
+      padding: 0 12px;
+      overflow-x: auto;
+    }
+    /* Kolom harga langsung kelihatan tanpa digeser */
+    #table-rab,
+    #table-content{
+      font-size: 13px;
+    }
+    #table-content tr td{
+      padding: 8px 6px;
+    }
+    .summary-row{
+      padding: 1px 12px;
+    }
+    #btm-form{
+      gap: 8px;
+      padding: 0 12px;
+      margin-top: 10px;
+    }
+    #btm-form > a,
+    #btm-form > button,
+    #btm-form .email-wrapper,
+    #btm-form .email-wrapper form{
+      flex: 1 1 100%;
+      width: 100% !important;
+    }
+    #btm-form a button,
+    #btm-form button,
+    #send-rab-form button{
+      width: 100%;
+      height: auto;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+  }
+
+/* Gambar kartu properti sama tinggi walau ukuran fotonya berbeda */
+.propertiest__section .image-box .image img{
+  width: 100%;
+  aspect-ratio: 421 / 385;
+  object-fit: cover;
+}
+/* Menu akun di HP ikut memanjang ke bawah, tidak terpotong layar */
+.mobile-menu .user-dropdown .dropdown-menu{
+  position: static;
+  transform: none;
+  margin-top: 8px;
+}
+.mobile-menu .header__right{
+  padding-bottom: 30px;
+}
+.mobile-menu .social-links li a,
+.mobile-menu .social-links li a span{
+  color: #fff;
+}

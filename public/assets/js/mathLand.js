@@ -219,7 +219,7 @@ function IsLoggedIn(){
 }
 
 function getRABDataFromDOM(){
-    const rows = document.querySelectorAll('#table-rab tbody tr');
+    const rows = document.querySelectorAll('#popup-rab #table-rab tbody tr');
     let data = [];
 
     rows.forEach((row, index) => {
@@ -310,7 +310,13 @@ function printRAB() {
 
 
 function order() {
-    window.open('/formRequest/choose/rumah', '_blank');
+    const isian = new URLSearchParams({
+        luas: data.panjang * data.lebar,
+        lantai: data.lantai,
+        konsep: document.querySelector('.category__active')?.textContent.trim() || '',
+        total: Math.round(rab.total) || '',
+    });
+    window.open('/penawaran?' + isian, '_blank');
 }
 
 function upTotal(val) {

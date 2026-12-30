@@ -213,8 +213,6 @@ function PopupOTP() {
         // ============================
         document.getElementById('loading-screen').style.display = 'none';
 
-        console.log("RESPONSE /login/otp/verify-mitra:", data);
-
         if (data.success) {
             Swal.fire({
                 title: 'Masukkan OTP',
@@ -265,7 +263,13 @@ function PopupOTP() {
         console.error("Status:", error.response?.status);
         console.error("Response:", error.response?.data);
 
-        Swal.fire('Terjadi kesalahan', 'Silakan coba lagi', 'error');
+        const pesan = error.response?.data?.message;
+        if (pesan === 'session_expired') {
+            Swal.fire('Data pendaftaran tidak ditemukan', 'Isi dulu data akunmu di halaman daftar.', 'info')
+                .then(() => window.location.href = '/login');
+            return;
+        }
+        Swal.fire('Belum bisa dikirim', pesan || 'Silakan coba lagi', 'error');
     });
 }
 

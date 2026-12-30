@@ -34,6 +34,11 @@ class User extends Authenticatable
 
     public $timestamps = false;
 
+    public function mitra()
+    {
+        return $this->hasOne(Mitra::class, 'id_member');
+    }
+
     /**
      * The attributes that should be hidden for serialization.
      *
@@ -41,6 +46,8 @@ class User extends Authenticatable
      */
     protected $hidden = [
         'password',
+        'katasandi',
+        'remember_token',
     ];
 
     /**

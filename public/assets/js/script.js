@@ -1231,12 +1231,9 @@ function showPopup() {
 
             document.getElementById('loading-screen').style.display = 'flex';
 
-            console.log('Mencoba mengirim email ke: ', email);
-
             const rabData = getRABDataFromDOM();
 
-            axios.post("send-rab", {
-                email: email,
+            axios.post("/send-rab", {
                 rab: rabData
             },
             {
@@ -1258,6 +1255,7 @@ function showPopup() {
                 });
             })
             .catch(error => {
+                document.getElementById('loading-screen').style.display = 'none';
                 console.error('❌ Gagal mengirim email:', error);
 
                 Swal.fire({
@@ -1290,17 +1288,16 @@ document.getElementById('popup-rab').addEventListener('click', function(e) {
         closePopup();
     }
 });
-function toggleDropdown() {
-    const menu = document.getElementById('dropdownMenu');
-    menu.classList.toggle('show');
+function toggleDropdown(tombol) {
+    tombol.closest('.user-dropdown').querySelector('.dropdown-menu').classList.toggle('show');
 }
 
 // Tutup dropdown jika klik di luar area
 document.addEventListener('click', function(event) {
-    const dropdown = document.getElementById('userDropdown');
-    const menu = document.getElementById('dropdownMenu');
-    if (!dropdown.contains(event.target)) {
-        menu.classList.remove('show');
-    }
+    document.querySelectorAll('.user-dropdown').forEach(dropdown => {
+        if (!dropdown.contains(event.target)) {
+            dropdown.querySelector('.dropdown-menu').classList.remove('show');
+        }
+    });
 });
 

@@ -1,16 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="logged-in" content="{{ Auth::check() ? 'true' : 'false' }}">
 
-<title>Rumah Gue - Solusi Cerdas untuk Rumah Idamanmu</title>
-
-<!-- Fav Icon -->
-<link rel="icon" href="assets/images/icons/map-marker-2.svg" type="image/x-icon">
+<x-seo judul="Rumah Gue - Solusi Cerdas untuk Rumah Idamanmu" />
 
 <!-- Google Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">

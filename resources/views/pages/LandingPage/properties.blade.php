@@ -14,56 +14,8 @@
             <div class="tabs-box">
                 <div class="tab-btn-box p_relative">
                     @php
-                        $categories = [
-                            3 => 'Orchid',
-                            4 => 'Family',
-                            5 => 'Apartemen',
-                            6 => 'Villa',
-                            7 => 'Studio',
-                        ];
-
-                        $properties = [
-                            [
-                                'image' => 'assets/images/feature/feature-1.png',
-                                'title' => 'Rumah Obellix',
-                                'price' => 'Rp 2.135 / <span class="year">tahun</span>',
-                                'reviews' => '5.0 (30 Reviews)',
-                                'category' => 'Perusahaan',
-                                'details' => [ '03', '02', '600 Sq Ft', '2' ],
-                                'author' => 'Burhan',
-                                'author_image' => 'assets/images/feature/author-1.png',
-                            ],
-                            [
-                                'image' => 'assets/images/feature/feature-2.png',
-                                'title' => 'Rumah Obellax',
-                                'price' => 'Rp 2.135 / <span class="year">tahun</span>',
-                                'reviews' => '5.0 (30 Reviews)',
-                                'category' => 'Family',
-                                'details' => [ '03', '02', '600 Sq Ft', '2' ],
-                                'author' => 'Udin',
-                                'author_image' => 'assets/images/feature/author-2.png',
-                            ],
-                            [
-                                'image' => 'assets/images/feature/feature-3.png',
-                                'title' => 'Modern Villa For Rent',
-                                'price' => 'Rp 2.135 / <span class="year">tahun</span>',
-                                'reviews' => '5.0 (30 Reviews)',
-                                'category' => 'Family',
-                                'details' => [ '03', '02', '600 Sq Ft', '2' ],
-                                'author' => 'Sardi',
-                                'author_image' => 'assets/images/feature/author-3.png',
-                            ],
-                            [
-                                'image' => 'assets/images/feature/feature-4.png',
-                                'title' => 'Fortune Condo Town',
-                                'price' => 'Rp 2.135 / <span class="year">tahun</span>',
-                                'reviews' => '5.0 (30 Reviews)',
-                                'category' => 'Family',
-                                'details' => [ '03', '02', '600 Sq Ft', '2' ],
-                                'author' => 'Suryatmaja',
-                                'author_image' => 'assets/images/feature/author-4.png',
-                            ],
-                        ];
+                        // Datanya ada di config/rumahgue.php
+                        $categories = array_combine(range(3, 7), config('rumahgue.kategori_properti'));
                     @endphp
 
                     <ul class="tab-btns tab-buttons clearfix">
@@ -79,58 +31,58 @@
                     @foreach ($categories as $tabId => $cat)
                         <div class="tab @if ($tabId == 4) active-tab @endif" id="tab-{{ $tabId }}">
                             <div class="row">
-                                @forelse (collect($properties)->where('category', $cat) as $property)
+                                @forelse (collect(config('rumahgue.properti'))->where('kategori', $cat) as $slug => $property)
                                     <div class="col-xxxl-3 col-xl-4 col-md-6 col-sm-12 pl-5 pr-5 property-item">
                                         <div class="inner-box">
                                             <div class="image-box">
                                                 <figure class="image">
-                                                    <a href="property-details.html">
-                                                        <img src="{{ asset($property['image']) }}" alt="">
+                                                    <a href="{{ route('properti.detail', $slug) }}">
+                                                        <img src="{{ asset($property['gambar']) }}" alt="{{ $property['judul'] }}" loading="lazy">
                                                     </a>
                                                 </figure>
                                                 <div class="image__icon__box">
                                                     <ul class="image__icon clearfix">
-                                                        <li><a href="property.html"><span class="icon-icon-31"></span></a></li>
-                                                        <li><a href="property.html"><span class="icon-icon-02"></span></a></li>
+                                                        <li><a href="{{ route('properti.detail', $slug) }}"><span class="icon-icon-31"></span></a></li>
+                                                        <li><a href="{{ route('properti.detail', $slug) }}"><span class="icon-icon-02"></span></a></li>
                                                     </ul>
                                                 </div>
                                                 <div class="price__section">
                                                     <div class="price">
-                                                        <span>{!! $property['price'] !!}</span>
+                                                        <span>{{ $property['harga'] }} / <span class="year">tahun</span></span>
                                                     </div>
                                                     <div class="img__count">
                                                         <span class="icon-icon-25"></span>
-                                                        <span>10</span>
+                                                        <span>1</span>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="lower-content">
                                                 <div class="review__section">
                                                     <div class="review">
-                                                        <p><span class="icon-icon-43"></span> <span class="font__bold">{{ $property['reviews'] }}</span></p>
+                                                        <p><span class="icon-icon-43"></span> <span class="font__bold">{{ $property['ulasan'] }}</span></p>
                                                     </div>
                                                     <div class="catagory">
-                                                        <span>{{ $property['category'] }}</span>
+                                                        <span>{{ $property['kategori'] }}</span>
                                                     </div>
                                                 </div>
                                                 <div class="properties__title">
-                                                    <h4><a href="property-details.html">{{ $property['title'] }}</a></h4>
+                                                    <h4><a href="{{ route('properti.detail', $slug) }}">{{ $property['judul'] }}</a></h4>
                                                 </div>
                                                 <ul class="more__details">
-                                                    <li><span class="icon-icon-04"></span>{{ $property['details'][0] }}</li>
-                                                    <li><span class="icon-icon-05"></span>{{ $property['details'][1] }}</li>
-                                                    <li><span class="icon-icon-42"></span>{{ $property['details'][2] }}</li>
-                                                    <li><span class="icon-icon-34"></span>{{ $property['details'][3] }}</li>
+                                                    <li><span class="icon-icon-04"></span>{{ $property['mandi'] }}</li>
+                                                    <li><span class="icon-icon-05"></span>{{ $property['tidur'] }}</li>
+                                                    <li><span class="icon-icon-42"></span>{{ $property['luas'] }} m²</li>
+                                                    <li><span class="icon-icon-34"></span>{{ $property['mobil'] }}</li>
                                                 </ul>
                                                 <div class="author-info">
                                                     <div class="author">
                                                         <figure class="author-thumb">
-                                                            <img src="{{ asset($property['author_image']) }}" alt="">
+                                                            <img src="{{ asset($property['foto_agen']) }}" alt="">
                                                         </figure>
-                                                        <span>{{ $property['author'] }}</span>
+                                                        <span>{{ $property['agen'] }}</span>
                                                     </div>
                                                     <div class="view__btn">
-                                                        <a href="property-details.html">Lihat Detail <span class="icon-57"></span></a>
+                                                        <a href="{{ route('properti.detail', $slug) }}">Lihat Detail <span class="icon-57"></span></a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -143,7 +95,7 @@
                                 @endforelse
                             </div>
                             <div class="properties__btn">
-                                <a href="property.html" class="btn-1">Lihat Selengkapnya <span></span></a>
+                                <a href="{{ route('properti', ['kategori' => $cat]) }}" class="btn-1">Lihat Selengkapnya <span></span></a>
                             </div>
                         </div>
                     @endforeach

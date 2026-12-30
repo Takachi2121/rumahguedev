@@ -4,7 +4,7 @@
             <!-- img -->
             <div class="col">
                 <div class="ul-testimonial-img wow animate__fadeInUp">
-                    <img src="{{ asset('assets/images/resource/testimonial-img.png') }}" alt="Testimonial Image">
+                    <img src="{{ asset('assets/images/resource/testimonial-img.webp') }}" alt="Testimonial Image">
                 </div>
             </div>
 

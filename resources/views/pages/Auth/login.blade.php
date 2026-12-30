@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +13,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-    <link rel="icon" href="assets/images/icons/map-marker-2.svg" type="image/x-icon">
+    <link rel="icon" href="{{ asset('assets/images/icons/map-marker-2.svg') }}" type="image/svg+xml">
 </head>
 <body>
     @error ('session')
@@ -40,7 +40,7 @@
         <script>
             Swal.fire({
                 icon: 'success',
-                title: 'Selamat Datang',
+                title: 'Berhasil',
                 text: '{{ session('success') }}',
             })
         </script>
@@ -53,12 +53,13 @@
                     @csrf
                     <h3>Login ke Rumahgue</h3>
                     <div class="form-group">
-                        <input type="email" class="form-control" name="email" id="InputEmail1" placeholder="Email" required>
+                        <input type="email" class="form-control" name="email" id="InputEmail1" placeholder="Email" value="{{ old('email') }}" required>
                     </div>
                     <div class="form-group pass-eye">
                         <input type="password" class="form-control" name="password" id="InputPass1" placeholder="Password">
                         <span class="toggle-password" onclick="togglePassword('InputPass1', this)"><i class="fa fa-regular fa-eye"></i></span>
                     </div>
+                    <a href="{{ route('password.request') }}" class="lupa-password">Lupa password?</a>
                     <button type="submit" class="submit-login">Masuk</button>
                 </form>
                 <div class="social-account">
@@ -100,7 +101,7 @@
                         <input type="text" class="form-control" id="InputAlamat" name="alamat" placeholder="Alamat" required>
                     </div>
                     <div class="form-group pass-eye">
-                        <input type="password" class="form-control" id="InputPass" name="password" placeholder="Password" required>
+                        <input type="password" class="form-control" id="InputPass" name="password" placeholder="Password (minimal 8 karakter)" minlength="8" required>
                         <span class="toggle-password" onclick="togglePassword('InputPass', this)"><i class="fa fa-regular fa-eye"></i></span>
                     </div>
                     <div class="form-group pass-eye">

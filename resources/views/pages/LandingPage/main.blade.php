@@ -1,6 +1,6 @@
 <section class="banner__one p_relative" id="beranda">
     {{-- <div class="image-layer-01" style="background-image:url({{ asset('assets/images/shape/shape-01.png') }})"></div> --}}
-    <div class="image-layer-02" style="background-image:url({{ asset('assets/images/shape/shape-02.png') }})"></div>
+    <div class="image-layer-02" style="background-image:url({{ asset('assets/images/shape/shape-02.webp') }})"></div>
     <div class="anim-icon">
         @for($i = 1; $i < 4; $i++)
             <div class="icon icon-0{{ $i }} float-bob-y" style="background-image:url({{ asset('assets/images/icons/icon-0' . $i . '.svg') }})"></div>
@@ -220,7 +220,7 @@
         </div>
         <div class="banner__one__right">
             <div class="image__two">
-                <figure class="image-box wow slideInUp animated animated animated" data-wow-delay="00ms" data-wow-duration="1500ms" style="visibility: visible; animation-duration: 1500ms; animation-delay: 0ms; animation-name: slideInUp;"><img src="assets/images/banner/banner-02.jpg" alt=""></figure>
+                <figure class="image-box wow slideInUp animated animated animated" data-wow-delay="00ms" data-wow-duration="1500ms" style="visibility: visible; animation-duration: 1500ms; animation-delay: 0ms; animation-name: slideInUp;"><img src="assets/images/banner/banner-02.webp" alt=""></figure>
             </div>
             <div class="image__one">
                 <figure class="image-box wow slideInUp animated" data-wow-delay="00ms" data-wow-duration="1500ms">
@@ -228,7 +228,7 @@
                         <svg class="banner-01" xmlns="http://www.w3.org/2000/svg" width="595" height="794" viewBox="0 0 595 794" fill="none">
                             <path d="M594 176.583V797H1V189.705C1 172.691 10.3446 156.9 25.3766 148.508L171.118 67.0287L277.828 7.29397C292.315 -0.880189 310.076 -1.09781 324.8 6.67309L438.915 66.6383L568.451 134.765C584.181 143.009 594 159.102 594 176.577V176.583Z" stroke="white" stroke-width="4" stroke-miterlimit="10"/>
                         </svg>
-                        <img src="assets/images/banner/banner-01.jpg" alt="">
+                        <img src="assets/images/banner/banner-01.webp" alt="">
                     </div>
                 </figure>
             </div>

@@ -12,16 +12,17 @@ class EmailController
 {
     public function send(Request $request){
         $request->validate([
-            'email' => 'required|email',
-            'rab' => 'required|array'
+            'rab' => 'required|array|max:500'
         ]);
 
-        Mail::to($request->email)->send(new SendRABMail($request->rab));
+        // Hanya ke email pemilik akun, supaya tidak bisa dipakai mengirim spam
+        Mail::to($request->user()->email)->send(new SendRABMail($request->rab));
 
         return response()->json(['message' => 'Email terkirim']);
     }
 
     public function previewPDF(Request $request){
+        $request->validate(['rab' => 'required|array|max:500']);
         $rab = $request->input('rab');
         $user = Auth::user();
 

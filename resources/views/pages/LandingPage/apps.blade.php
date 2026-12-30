@@ -6,22 +6,18 @@
                 <div class="col-lg-7">
                     <div class="ul-app-ad-txt">
                         <span class="ul-section-sub-title"></span>
-                        <h2 class="ul-section-title">Download Our Real Estate Mobile App <span class="colored">15% Off</span></h2>
+                        <h2 class="ul-section-title">Cari Rumah Lebih Gampang di <span class="colored">Aplikasi Rumahgue</span></h2>
                         <div class="ul-app-ad-btns">
-                            <button>
-                                <img src="{{ asset('assets/images/icons/App-Store.svg') }}" alt="App Store">
-                                <span>
-                                    <span class="sub-title">Get in on</span>
-                                    <span class="title">Apps Store</span>
-                                </span>
-                            </button>
-                            <button>
-                                <img src="{{ asset('assets/images/icons/Play-Store.svg') }}" alt="Play Store">
-                                <span>
-                                    <span class="sub-title">Get in on</span>
-                                    <span class="title">Google Play</span>
-                                </span>
-                            </button>
+                            @foreach (['app_store' => ['App-Store.svg', 'App Store'], 'google_play' => ['Play-Store.svg', 'Google Play']] as $toko => [$ikon, $nama])
+                                @php($link = config("rumahgue.aplikasi.$toko"))
+                                <button type="button" @if ($link) onclick="window.open('{{ $link }}', '_blank')" @else disabled @endif>
+                                    <img src="{{ asset('assets/images/icons/' . $ikon) }}" alt="">
+                                    <span>
+                                        <span class="sub-title">{{ $link ? 'Unduh di' : 'Segera hadir di' }}</span>
+                                        <span class="title">{{ $nama }}</span>
+                                    </span>
+                                </button>
+                            @endforeach
                         </div>
                     </div>
                 </div>
@@ -33,11 +29,11 @@
                             <!-- qr code -->
                             <img src="{{ asset('assets/images/resource/qr-code.png') }}" alt="QR Code" class="ul-app-ad-qr-code">
                             <!-- app screenshot 1 -->
-                            <img src="{{ asset('assets/images/feature/screenshot-01.png') }}" alt="App screenshot" class="ul-app-ad-ss-1">
+                            <img src="{{ asset('assets/images/feature/screenshot-01.webp') }}" alt="App screenshot" class="ul-app-ad-ss-1">
                         </div>
                         <div class="ul-app-ad-img">
                             <!-- app screenshot 2 -->
-                            <img src="{{ asset('assets/images/feature/screenshot-02.png') }}" alt="App Screenshot" class="ul-app-ad-ss-2">
+                            <img src="{{ asset('assets/images/feature/screenshot-02.webp') }}" alt="App Screenshot" class="ul-app-ad-ss-2">
                         </div>
 
                         <!-- vector -->

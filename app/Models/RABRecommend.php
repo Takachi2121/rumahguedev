@@ -14,6 +14,6 @@ class RABRecommend extends Model
             ->get()
             ->toArray();
 
-        return !empty($rows) ? $rows : false;
+        return $rows;
     }
 }

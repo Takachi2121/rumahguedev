@@ -3,7 +3,7 @@
     <div class="header-lower">
         <div class="outer-box">
             <div class="logo-box">
-                <figure class="logo"><a href="index.html"><img src="{{ asset('assets/images/logo.svg') }}" alt=""></a></figure>
+                <figure class="logo"><a href="{{ route('rumahgue') }}"><img src="{{ asset('assets/images/logo.svg') }}" alt="Rumahgue"></a></figure>
             </div>
             <div class="menu-area">
                 <!--Mobile Navigation Toggler-->
@@ -25,18 +25,25 @@
                                     <div class="header__right__button">
                                         <div class="header__submit__btn">
                                             @if ($user)
-                                                <div class="user-dropdown" id="userDropdown">
-                                                    <a href="javascript:void(0)" class="btn-1 dropdown-toggle" onclick="toggleDropdown()">
+                                                <div class="user-dropdown">
+                                                    <a href="javascript:void(0)" class="btn-1 dropdown-toggle" onclick="toggleDropdown(this)">
                                                         <i class="fa fa-user" style="margin-right: 6px;"></i>
                                                         {{ $user->nama }}
                                                         <span></span>
                                                     </a>
-                                                    <ul class="dropdown-menu" id="dropdownMenu">
+                                                    <ul class="dropdown-menu">
                                                         <li>
-                                                            <a href="#" class="profilLink">
+                                                            <a href="{{ route('profil') }}" class="profilLink">
                                                                 <i class="fa fa-id-badge" style="margin-right: 8px;"></i> Profil
                                                             </a>
                                                         </li>
+                                                        @if ($user->is_mitra)
+                                                        <li>
+                                                            <a href="{{ route('mitra') }}" class="profilLink">
+                                                                <i class="fa fa-briefcase" style="margin-right: 8px;"></i> Dashboard Mitra
+                                                            </a>
+                                                        </li>
+                                                        @endif
                                                         <li>
                                                             <form action="{{ route('rumahgue-logout') }}" method="POST" style="display: inline;">
                                                                 @csrf
@@ -69,7 +76,7 @@
         <div class="container">
             <div class="outer-box">
                 <div class="logo-box">
-                    <figure class="logo"><a href="index.html"><img src="{{ asset('assets/images/logo.svg') }}" alt=""></a></figure>
+                    <figure class="logo"><a href="{{ route('rumahgue') }}"><img src="{{ asset('assets/images/logo.svg') }}" alt="Rumahgue"></a></figure>
                 </div>
                 <div class="menu-area">
                     <nav class="main-menu clearfix">
@@ -80,18 +87,25 @@
                             <div class="header__right__button">
                                 <div class="header__submit__btn">
                                     @if ($user)
-                                        <div class="user-dropdown" id="userDropdown">
-                                            <a href="javascript:void(0)" class="btn-1 dropdown-toggle" onclick="toggleDropdown()">
+                                        <div class="user-dropdown">
+                                            <a href="javascript:void(0)" class="btn-1 dropdown-toggle" onclick="toggleDropdown(this)">
                                                 <i class="fa fa-user" style="margin-right: 6px;"></i>
                                                 {{ $user->nama }}
                                                 <span></span>
                                             </a>
-                                            <ul class="dropdown-menu" id="dropdownMenu">
+                                            <ul class="dropdown-menu">
                                                 <li>
-                                                    <a href="#" class="profilLink">
+                                                    <a href="{{ route('profil') }}" class="profilLink">
                                                         <i class="fa fa-id-badge" style="margin-right: 8px;"></i> Profil
                                                     </a>
                                                 </li>
+                                                @if ($user->is_mitra)
+                                                <li>
+                                                    <a href="{{ route('mitra') }}" class="profilLink">
+                                                        <i class="fa fa-briefcase" style="margin-right: 8px;"></i> Dashboard Mitra
+                                                    </a>
+                                                </li>
+                                                @endif
                                                 <li>
                                                     <form action="{{ route('rumahgue-logout') }}" method="POST" style="display: inline;">
                                                         @csrf
